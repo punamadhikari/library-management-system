@@ -1,0 +1,663 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library System</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+    }
+
+    .navbar {
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(10px);
+      padding: 14px 0;
+      position: absolute;
+      width: 100%;
+      z-index: 20;
+    }
+
+    .navbar-brand {
+      color: #fff !important;
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-custom {
+      border-radius: 12px;
+      padding: 8px 16px;
+      font-weight: 600;
+    }
+
+    .hero-section {
+      min-height: 100vh;
+      background:
+        linear-gradient(rgba(15, 23, 42, 0.72), rgba(30, 41, 59, 0.68)),
+        url("https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(37, 99, 235, 0.35), transparent 35%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      color: white;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #e0f2fe;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 22px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-title {
+      font-size: 56px;
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 18px;
+      max-width: 760px;
+    }
+
+    .hero-text {
+      font-size: 18px;
+      color: #dbeafe;
+      max-width: 680px;
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+
+    .hero-btn {
+      border-radius: 14px;
+      padding: 12px 26px;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .hero-info-card {
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 22px;
+      padding: 24px;
+      backdrop-filter: blur(14px);
+      color: white;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+    }
+
+    .hero-info-card h4 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hero-info-card p {
+      color: #dbeafe;
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 0;
+    }
+
+    .hero-mini-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .mini-stat {
+      background: rgba(255, 255, 255, 0.10);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .mini-stat h5 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .mini-stat p {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: #dbeafe;
+    }
+
+    .section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      font-size: 34px;
+      font-weight: 700;
+      text-align: center;
+      color: #0f172a;
+      margin-bottom: 14px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: #64748b;
+      max-width: 700px;
+      margin: 0 auto 35px;
+      line-height: 1.8;
+    }
+
+    .feature-card {
+      background: white;
+      border-radius: 22px;
+      padding: 30px 24px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.07);
+      border: 1px solid #eef2f7;
+      transition: 0.3s ease;
+      height: 100%;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .feature-icon {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+      color: #1d4ed8;
+      font-size: 28px;
+    }
+
+    .feature-card h5 {
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+
+    .feature-card p {
+      color: #64748b;
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 0;
+    }
+
+    .category-link {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .category-card {
+      background: white;
+      border-radius: 20px;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
+      border: 1px solid #eef2f7;
+      transition: 0.3s ease;
+      height: 100%;
+    }
+
+    .category-card:hover {
+      background: linear-gradient(135deg, #2563eb, #0f172a);
+      color: white;
+      transform: translateY(-6px);
+    }
+
+    .category-card i {
+      font-size: 30px;
+      margin-bottom: 14px;
+      display: block;
+      color: #2563eb;
+      transition: 0.3s;
+    }
+
+    .category-card:hover i {
+      color: white;
+    }
+
+    .category-card h5 {
+      margin: 0;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .book-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
+      border: 1px solid #eef2f7;
+      transition: 0.3s ease;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .book-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .book-image {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .no-image {
+      height: 250px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #e2e8f0;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .book-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .book-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 8px;
+      min-height: 52px;
+      line-height: 1.4;
+    }
+
+    .book-author {
+      color: #64748b;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .book-available {
+      color: #16a34a;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .book-btn {
+      margin-top: auto;
+      border-radius: 12px;
+      font-weight: 600;
+      padding: 10px 16px;
+    }
+
+    .empty-box {
+      background: white;
+      border-radius: 20px;
+      padding: 45px 20px;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
+      color: #64748b;
+      border: 1px solid #eef2f7;
+    }
+
+    .empty-box h5 {
+      color: #0f172a;
+      margin-top: 12px;
+      font-weight: 700;
+    }
+
+    .footer {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: white;
+      margin-top: 70px;
+    }
+
+    .footer-link {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 14px;
+      display: inline-block;
+      margin-bottom: 8px;
+      transition: 0.3s;
+    }
+
+    .footer-link:hover {
+      color: white;
+      transform: translateX(3px);
+    }
+
+    .social-icon {
+      display: inline-block;
+      width: 38px;
+      height: 38px;
+      line-height: 38px;
+      text-align: center;
+      border-radius: 50%;
+      background: #1d4ed8;
+      color: white;
+      margin-right: 8px;
+      transition: 0.3s;
+      text-decoration: none;
+    }
+
+    .social-icon:hover {
+      background: #2563eb;
+      transform: scale(1.08);
+      color: white;
+    }
+
+    @media (max-width: 991px) {
+      .hero-section {
+        padding-top: 110px;
+        min-height: auto;
+      }
+
+      .hero-title {
+        font-size: 40px;
+      }
+
+      .hero-text {
+        font-size: 16px;
+      }
+
+      .hero-info-card {
+        margin-top: 28px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 32px;
+      }
+
+      .hero-text {
+        font-size: 15px;
+      }
+
+      .section-title {
+        font-size: 28px;
+      }
+
+      .book-title {
+        min-height: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="{% url 'home' %}">
+        <i class="fa-solid fa-book-open-reader me-2"></i>Library
+      </a>
+
+      <div class="d-flex flex-wrap gap-2">
+        <a href="{% url 'user_book_list' %}" class="btn btn-outline-info btn-sm btn-custom">Browse</a>
+        <a href="{% url 'user_login' %}" class="btn btn-outline-light btn-sm btn-custom">User Login</a>
+        <a href="{% url 'admin_login' %}" class="btn btn-warning btn-sm btn-custom">Admin</a>
+        <a href="{% url 'user_register' %}" class="btn btn-primary btn-sm btn-custom">Register</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero-section">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <div class="hero-content">
+            <span class="hero-badge">
+              <i class="fa-solid fa-star me-2"></i>Modern Digital Library Platform
+            </span>
+
+            <h1 class="hero-title">Read Smarter, Discover Faster, Manage Better</h1>
+
+            <p class="hero-text">
+              Explore thousands of books, track issued titles, and enjoy a clean modern
+              library system designed for students, readers, and administrators.
+            </p>
+
+            <div class="d-flex flex-wrap gap-3">
+              <a href="{% url 'user_book_list' %}" class="btn btn-light hero-btn">
+                <i class="fa-solid fa-book me-2"></i>Browse Books
+              </a>
+              <a href="{% url 'user_register' %}" class="btn btn-warning hero-btn">
+                <i class="fa-solid fa-user-plus me-2"></i>Get Started
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="hero-info-card">
+            <h4>Why Students Love It</h4>
+            <p>
+              A beautifully designed system for discovering books, managing records,
+              and keeping library workflows simple and efficient.
+            </p>
+
+            <div class="hero-mini-stats">
+              <div class="mini-stat">
+                <h5>500+</h5>
+                <p>Books</p>
+              </div>
+              <div class="mini-stat">
+                <h5>100+</h5>
+                <p>Readers</p>
+              </div>
+              <div class="mini-stat">
+                <h5>20+</h5>
+                <p>Categories</p>
+              </div>
+              <div class="mini-stat">
+                <h5>24/7</h5>
+                <p>Access</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Why Choose Our Library</h2>
+      <p class="section-subtitle">
+        Our platform makes book discovery, issue tracking, and digital library management simple,
+        elegant, and efficient.
+      </p>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fa-solid fa-book"></i>
+            </div>
+            <h5>Huge Collection</h5>
+            <p>Access books across multiple categories and subjects in one simple platform.</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fa-solid fa-user-graduate"></i>
+            </div>
+            <h5>User Friendly</h5>
+            <p>Clean and intuitive design for students, readers, and administrators.</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fa-solid fa-clock"></i>
+            </div>
+            <h5>Fast Management</h5>
+            <p>Track issue and return records quickly with accurate availability updates.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pt-0">
+    <div class="container">
+      <h2 class="section-title">Book Categories</h2>
+      <p class="section-subtitle">
+        Explore books by category and quickly find titles that match your interests and academic needs.
+      </p>
+
+      <div class="row g-4">
+        {% for category in categories %}
+        <div class="col-md-4">
+          <a href="{% url 'user_book_list' %}?category={{ category.id }}" class="category-link">
+            <div class="category-card">
+              <i class="fa-solid fa-layer-group"></i>
+              <h5>{{ category.name }}</h5>
+            </div>
+          </a>
+        </div>
+        {% empty %}
+        <div class="col-12">
+          <div class="empty-box">
+            <i class="fa-solid fa-layer-group fa-2x"></i>
+            <h5>No categories available</h5>
+            <p class="mb-0">Categories will appear here once added.</p>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section pt-0">
+    <div class="container">
+      <h2 class="section-title">Latest Books</h2>
+      <p class="section-subtitle">
+        Discover the latest additions to our library collection and start your next read today.
+      </p>
+
+      <div class="row g-4">
+        {% for book in books %}
+        <div class="col-lg-3 col-md-4 col-sm-6">
+          <div class="book-card">
+            {% if book.image %}
+            <img src="{{ book.image.url }}" class="book-image" alt="{{ book.title }}">
+            {% else %}
+            <div class="no-image">No Image</div>
+            {% endif %}
+
+            <div class="book-body">
+              <h6 class="book-title">{{ book.title }}</h6>
+              <p class="book-author">
+                <i class="fa-solid fa-user-pen me-1"></i>{{ book.author }}
+              </p>
+              <p class="book-available">
+                <i class="fa-solid fa-circle-check me-1"></i>Available: {{ book.available_quantity }}
+              </p>
+              <a href="{% url 'user_book_detail' book.id %}" class="btn btn-primary btn-sm w-100 book-btn">
+                View Details
+              </a>
+            </div>
+          </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+          <div class="empty-box">
+            <i class="fa-solid fa-book fa-2x"></i>
+            <h5>No books available</h5>
+            <p class="mb-0">Books will appear here once added by admin.</p>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container py-5">
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <h5 class="fw-bold text-white">📚 Library System</h5>
+          <p class="text-light small">
+            A smart and modern library management system designed to manage books,
+            students, and records efficiently.
+          </p>
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <h6 class="text-white">Quick Links</h6>
+          <ul class="list-unstyled">
+            <li><a href="{% url 'home' %}" class="footer-link">Home</a></li>
+            <li><a href="{% url 'user_book_list' %}" class="footer-link">Books</a></li>
+            <li><a href="{% url 'user_login' %}" class="footer-link">Login</a></li>
+            <li><a href="{% url 'user_register' %}" class="footer-link">Register</a></li>
+          </ul>
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <h6 class="text-white">Contact Us</h6>
+          <p class="text-light small mb-1"><i class="fa-solid fa-envelope me-2"></i>info@library.com</p>
+          <p class="text-light small mb-1"><i class="fa-solid fa-phone me-2"></i>+91 9876543210</p>
+          <p class="text-light small"><i class="fa-solid fa-location-dot me-2"></i>Kolkata, India</p>
+
+          <div class="mt-3">
+            <a href="#" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-icon"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" class="social-icon"><i class="fa-brands fa-twitter"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center py-3 border-top border-secondary">
+        <small class="text-light">
+          © 2026 Library Management System | Designed by Dipti
+        </small>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>

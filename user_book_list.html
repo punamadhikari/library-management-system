@@ -1,0 +1,385 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Books</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f6f8fc;
+      font-family: 'Segoe UI', sans-serif;
+      color: #1e293b;
+    }
+
+    .hero-section {
+      background: linear-gradient(135deg, #1d4ed8, #0f172a);
+      color: white;
+      padding: 55px 0 95px;
+    }
+
+    .hero-title {
+      font-size: 38px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero-text {
+      color: #dbeafe;
+      font-size: 15px;
+      margin-bottom: 0;
+    }
+
+    .back-btn {
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-weight: 600;
+    }
+
+    .search-wrapper {
+      margin-top: -38px;
+      margin-bottom: 35px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .search-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
+    }
+
+    .search-input {
+      height: 52px;
+      border: 1px solid #dbe2ea;
+      border-radius: 12px 0 0 12px !important;
+      box-shadow: none !important;
+      padding-left: 16px;
+    }
+
+    .search-input:focus {
+      border-color: #2563eb;
+    }
+
+    .search-btn {
+      border-radius: 0 12px 12px 0 !important;
+      padding: 0 24px;
+      font-weight: 600;
+    }
+
+    .section-title {
+      font-size: 26px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 24px;
+    }
+
+    .book-card {
+      background: #ffffff;
+      border: none;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+      transition: 0.3s ease;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .book-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 34px rgba(15, 23, 42, 0.12);
+    }
+
+    .book-image-wrapper {
+      position: relative;
+      height: 250px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .book-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .no-image {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #e2e8f0;
+      color: #64748b;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .book-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(15, 23, 42, 0.8);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 20px;
+    }
+
+    .book-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .book-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.4;
+      margin-bottom: 10px;
+      min-height: 50px;
+    }
+
+    .book-meta {
+      font-size: 14px;
+      color: #475569;
+      margin-bottom: 8px;
+    }
+
+    .book-meta strong {
+      color: #0f172a;
+    }
+
+    .details-btn {
+      margin-top: auto;
+      border-radius: 12px;
+      font-weight: 600;
+      padding: 10px 14px;
+    }
+
+    .empty-box {
+      background: #fff;
+      border-radius: 20px;
+      padding: 50px 20px;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+      color: #64748b;
+    }
+
+    .empty-box i {
+      color: #94a3b8;
+    }
+
+    .empty-box h4 {
+      color: #0f172a;
+      margin: 12px 0 10px;
+      font-weight: 700;
+    }
+
+    .footer {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #fff;
+      margin-top: 70px;
+    }
+
+    .footer h5,
+    .footer h6 {
+      color: #fff;
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+
+    .footer p,
+    .footer small {
+      color: #cbd5e1;
+    }
+
+    .footer-link {
+      color: #cbd5e1;
+      text-decoration: none;
+      display: inline-block;
+      margin-bottom: 8px;
+      transition: 0.3s;
+    }
+
+    .footer-link:hover {
+      color: #fff;
+      transform: translateX(3px);
+    }
+
+    .social-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #2563eb;
+      color: #fff;
+      margin-right: 8px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .social-icon:hover {
+      background: #1d4ed8;
+      color: #fff;
+      transform: translateY(-3px);
+    }
+
+    .copyright {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      margin-top: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .hero-section {
+        padding: 45px 0 80px;
+        text-align: center;
+      }
+
+      .hero-title {
+        font-size: 30px;
+      }
+
+      .search-wrapper {
+        margin-top: -28px;
+      }
+
+      .book-title {
+        min-height: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <section class="hero-section">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-3">
+      <div>
+        <h1 class="hero-title">
+          <i class="fa-solid fa-book-open-reader me-2"></i>All Books
+        </h1>
+        <p class="hero-text">Explore our collection and discover books by title, author, and category.</p>
+      </div>
+
+      <a href="{% url 'home' %}" class="btn btn-light back-btn">
+        <i class="fa-solid fa-arrow-left me-1"></i> Back Home
+      </a>
+    </div>
+  </section>
+
+  <div class="container search-wrapper">
+    <div class="search-card">
+      <form method="get">
+        <div class="input-group">
+          <input type="text" name="q" class="form-control search-input" placeholder="Search by title, author, category"
+            value="{{ request.GET.q }}">
+          <button class="btn btn-primary search-btn" type="submit">
+            <i class="fa-solid fa-magnifying-glass me-1"></i> Search
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="container pb-5">
+    <h2 class="section-title">Browse Our Collection</h2>
+
+    <div class="row g-4">
+      {% for book in books %}
+      <div class="col-lg-3 col-md-4 col-sm-6">
+        <div class="book-card">
+          <div class="book-image-wrapper">
+            {% if book.image %}
+            <img src="{{ book.image.url }}" class="book-image" alt="{{ book.title }}">
+            {% else %}
+            <div class="no-image">No Image Available</div>
+            {% endif %}
+            <span class="book-badge">{{ book.category.name }}</span>
+          </div>
+
+          <div class="book-body">
+            <h5 class="book-title">{{ book.title }}</h5>
+            <p class="book-meta"><strong>Author:</strong> {{ book.author }}</p>
+            <p class="book-meta"><strong>Category:</strong> {{ book.category.name }}</p>
+
+            <a href="{% url 'user_book_detail' book.id %}" class="btn btn-outline-primary details-btn">
+              View Details
+            </a>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-12">
+        <div class="empty-box">
+          <i class="fa-solid fa-book fa-2x mb-3"></i>
+          <h4>No books found</h4>
+          <p class="mb-0">Try searching with another title, author, or category.</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container py-5">
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <h5>📚 Library System</h5>
+          <p class="small">
+            Discover and explore books with a clean, modern, and user-friendly digital library experience.
+          </p>
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <h6>Quick Links</h6>
+          <ul class="list-unstyled mb-0">
+            <li><a href="{% url 'home' %}" class="footer-link">Home</a></li>
+            <li><a href="{% url 'user_book_list' %}" class="footer-link">All Books</a></li>
+            <li><a href="{% url 'user_login' %}" class="footer-link">Login</a></li>
+            <li><a href="{% url 'user_register' %}" class="footer-link">Register</a></li>
+          </ul>
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <h6>Contact</h6>
+          <p class="small mb-2"><i class="fa-solid fa-envelope me-2"></i>info@library.com</p>
+          <p class="small mb-2"><i class="fa-solid fa-phone me-2"></i>+91 9876543210</p>
+          <p class="small mb-3"><i class="fa-solid fa-location-dot me-2"></i>Kolkata, India</p>
+
+          <div>
+            <a href="#" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-icon"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" class="social-icon"><i class="fa-brands fa-twitter"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center pt-3 copyright">
+        <small>© 2026 Library Management System | Designed by Dipti</small>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>

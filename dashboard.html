@@ -1,0 +1,158 @@
+{% extends 'library_app/base.html' %}
+
+{% block content %}
+<style>
+  .hero-section {
+    background: linear-gradient(135deg, #1d4ed8, #0f172a);
+    color: white;
+    border-radius: 20px;
+    padding: 40px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  }
+
+  .hero-section h1 {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .hero-section p {
+    font-size: 17px;
+    margin-bottom: 0;
+    color: #e2e8f0;
+  }
+
+  .stat-card {
+    border: none;
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .stat-icon {
+    font-size: 28px;
+    width: 60px;
+    height: 60px;
+    line-height: 60px;
+    text-align: center;
+    border-radius: 50%;
+    color: white;
+    margin-bottom: 15px;
+  }
+
+  .recent-card {
+    border: none;
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+  }
+
+  .table thead th {
+    background: #0f172a;
+    color: white;
+    border: none;
+  }
+
+  .table tbody tr:hover {
+    background: #f8fafc;
+  }
+</style>
+
+<div class="hero-section">
+  <div class="row align-items-center">
+    <div class="col-md-8">
+      <h1>Welcome to Library Management System</h1>
+      <p>
+        Manage books, students, categories, issue records and returns easily from one dashboard.
+      </p>
+    </div>
+    <div class="col-md-4 text-md-end text-center mt-4 mt-md-0">
+      <i class="fa-solid fa-book-open-reader" style="font-size: 90px; color: rgba(255,255,255,0.18);"></i>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-md-3">
+    <div class="card stat-card p-3">
+      <div class="stat-icon bg-primary">
+        <i class="fa-solid fa-book"></i>
+      </div>
+      <h6 class="text-muted">Total Books</h6>
+      <h2 class="fw-bold">{{ total_books }}</h2>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="card stat-card p-3">
+      <div class="stat-icon bg-success">
+        <i class="fa-solid fa-user-graduate"></i>
+      </div>
+      <h6 class="text-muted">Total Students</h6>
+      <h2 class="fw-bold">{{ total_students }}</h2>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="card stat-card p-3">
+      <div class="stat-icon bg-warning">
+        <i class="fa-solid fa-layer-group"></i>
+      </div>
+      <h6 class="text-muted">Categories</h6>
+      <h2 class="fw-bold">{{ total_categories }}</h2>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="card stat-card p-3">
+      <div class="stat-icon bg-danger">
+        <i class="fa-solid fa-right-left"></i>
+      </div>
+      <h6 class="text-muted">Issued Books</h6>
+      <h2 class="fw-bold">{{ issued_books }}</h2>
+    </div>
+  </div>
+</div>
+
+<div class="card recent-card">
+  <div class="card-header bg-white border-0 py-3">
+    <h4 class="mb-0 fw-bold">
+      <i class="fa-solid fa-clock-rotate-left me-2 text-primary"></i>Recent Issued Books
+    </h4>
+  </div>
+
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead>
+          <tr>
+            <th>Student Name</th>
+            <th>Book Title</th>
+            <th>Issue Date</th>
+            <th>Due Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for issue in recent_issues %}
+          <tr>
+            <td>{{ issue.student.name }}</td>
+            <td>{{ issue.book.title }}</td>
+            <td>{{ issue.issue_date }}</td>
+            <td>{{ issue.due_date }}</td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="4" class="text-center text-muted">No recent issue records found</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

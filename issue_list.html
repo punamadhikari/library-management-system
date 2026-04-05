@@ -1,0 +1,49 @@
+{% extends 'library_app/base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3">
+  <h2>Issued Books</h2>
+  <a href="{% url 'issue_book' %}" class="btn btn-primary">Issue Book</a>
+</div>
+<table class="table table-bordered shadow-sm">
+  <thead class="table-dark">
+    <tr>
+      <th>Student</th>
+      <th>Book</th>
+      <th>Issue Date</th>
+      <th>Due Date</th>
+      <th>Return Date</th>
+      <th>Status</th>
+      <th>Fine</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for issue in issues %}
+    <tr>
+      <td>{{ issue.student.name }}</td>
+      <td>{{ issue.book.title }}</td>
+      <td>{{ issue.issue_date }}</td>
+      <td>{{ issue.due_date }}</td>
+      <td>{{ issue.return_date|default:'Not Returned' }}</td>
+      <td>
+        {% if issue.is_returned %}
+        <span class="badge bg-success">Returned</span>
+        {% else %}
+        <span class="badge bg-danger">Pending</span>
+        {% endif %}
+      </td>
+      <td>₹ {{ issue.fine }}</td>
+      <td>
+        {% if not issue.is_returned %}
+        <a href="{% url 'return_book' issue.id %}" class="btn btn-success btn-sm">Return</a>
+        {% endif %}
+      </td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="8" class="text-center">No issue records found</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
